@@ -1,0 +1,286 @@
+/* ProjectsView.css
+   Styles for the projects grid, cards and detail page.
+   Uses only the theme variables from App.css (--clr-bg, --clr-bg-alt, --clr-fg,
+   --clr-fg-alt, --clr-primary, --shadow), so dark/light mode works automatically.
+
+   GSAP NOTES
+   - No `transform`, `opacity: 0` or transitions on cards/headings/blocks.
+     Hover feedback uses border-color and box-shadow only.
+   - Content is visible by default; GSAP sets its own starting states. */
+
+/* ---------- shared ---------- */
+.proj-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 2em;
+  text-align: center;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5em;
+}
+
+.proj-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--clr-primary);
+  border: 1px solid var(--clr-primary);
+  padding: 0.1em 0.7em;
+}
+
+.proj-tags,
+.proj-links,
+.proj-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.proj-tag {
+  font-size: 0.8rem;
+  color: var(--clr-fg-alt);
+  background-color: var(--clr-bg);
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--clr-fg);
+}
+
+/* ---------- card ---------- */
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  color: var(--clr-fg);
+  background-color: var(--clr-bg-alt);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.proj-card:hover,
+.proj-card:focus-visible {
+  border-color: var(--clr-primary);
+}
+
+.proj-card:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 2px;
+}
+
+.proj-card__cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.proj-card__cover--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--clr-primary);
+  background-color: var(--clr-bg);
+}
+
+.proj-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6em;
+  padding: 1.2em;
+}
+
+.proj-card__title {
+  margin: 0;
+  color: var(--clr-fg-alt);
+}
+
+.proj-card__tagline {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- /projects page ---------- */
+.proj-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8em;
+  margin-bottom: 1em;
+}
+
+.proj-jump__btn {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--clr-primary);
+  background: none;
+  border: 1px solid var(--clr-primary);
+  padding: 0.4em 1em;
+}
+
+.proj-jump__btn:hover,
+.proj-jump__btn:focus-visible {
+  color: var(--clr-bg);
+  background-color: var(--clr-primary);
+}
+
+.proj-category {
+  margin-top: 3em;
+}
+
+.proj-category__title {
+  margin: 0 0 0.3em;
+  color: var(--clr-fg-alt);
+}
+
+.proj-category__desc {
+  margin: 0 0 1.2em;
+}
+
+/* ---------- detail page ---------- */
+.proj-detail {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.proj-hero__title {
+  margin: 0.6em 0 0.2em;
+  font-size: 2rem;
+  color: var(--clr-fg-alt);
+}
+
+.proj-hero__tagline {
+  font-size: 1.1rem;
+  margin: 0 0 0.5em;
+}
+
+.proj-hero__note {
+  margin: 0 0 0.8em;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.proj-facts li {
+  font-size: 0.85rem;
+  padding: 0.15em 0.8em;
+  background-color: var(--clr-bg-alt);
+  box-shadow: var(--shadow);
+}
+
+.proj-highlight {
+  margin-top: 2em;
+  padding: 1em 1.2em;
+  background-color: var(--clr-bg-alt);
+  border-left: 4px solid var(--clr-primary);
+  box-shadow: var(--shadow);
+}
+
+.proj-block {
+  margin-top: 2.5em;
+}
+
+.proj-block__title {
+  margin: 0 0 0.6em;
+  color: var(--clr-fg-alt);
+}
+
+.proj-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step; /* numbering is meaningful: process IS a sequence */
+}
+
+.proj-steps__item {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 1.2em 2.8em;
+}
+
+.proj-steps__item::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.9em;
+  height: 1.9em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--clr-bg);
+  background-color: var(--clr-primary);
+  border-radius: 50%;
+}
+
+.proj-steps__item h4 {
+  margin: 0 0 0.2em;
+  color: var(--clr-fg-alt);
+}
+
+.proj-steps__item p {
+  margin: 0;
+}
+
+.proj-contrib {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.proj-contrib li {
+  margin-bottom: 0.8em;
+}
+
+.proj-contrib strong {
+  color: var(--clr-fg-alt);
+}
+
+.proj-links {
+  gap: 1.5em;
+}
+
+.proj-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2em;
+}
+
+.proj-gallery__item {
+  margin: 0;
+}
+
+.proj-gallery__item img,
+.proj-gallery__item video {
+  width: 100%;
+  display: block;
+}
+
+.proj-gallery__item figcaption {
+  font-size: 0.85rem;
+  margin-top: 0.4em;
+}
+
+.proj-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 4em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--clr-fg);
+}
+
+@media (max-width: 600px) {
+  .proj-hero__title {
+    font-size: 1.6rem;
+  }
+  .proj-pager {
+    flex-direction: column;
+  }
+}
