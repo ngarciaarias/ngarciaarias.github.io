@@ -8,14 +8,14 @@
 // - Text fields are plain strings (no markdown/HTML).
 // - `contributions` items have an optional `label` (e.g. "Backend")... 
 // can  render as a bold lead-in, a badge, or ignore.
-
-export const projectTypes = {
+import type { Project, Category, ProjectType } from '../types/project'
+export const projectTypes: Record<ProjectType, { label: string }> = {
     paid: { label: "Paid role" },
     academic: { label: "Academic" },
     personal: { label: "Personal" },
 };
 
-export const categories = [
+export const categories: Category[] = [
     {
         id: "interactive-data-tools",
         label: "Interactive Data Tools",
@@ -36,7 +36,7 @@ export const categories = [
     },
 ];
 
-export const projects = [
+export const projects: Project[] = [
     {
         id: "restoration-atlas",
         title: "Community Salmon Restoration Atlas",
@@ -378,22 +378,3 @@ export const projects = [
 ];
 
 // -----------------------------------------------------------------------------
-// Optional helpers
-
-/** Projects sorted by their `order` field. */
-export const getSortedProjects = () =>
-    [...projects].sort((a, b) => a.order - b.order);
-
-/** Featured projects only, sorted. */
-export const getFeaturedProjects = () =>
-    getSortedProjects().filter((p) => p.featured);
-
-/** Projects for one category id, sorted. */
-export const getProjectsByCategory = (categoryId) =>
-    getSortedProjects().filter((p) => p.category === categoryId);
-
-/** One project by id, or undefined. */
-export const getProjectById = (id) => projects.find((p) => p.id === id);
-
-/** Display label for a project's type ("Paid role", "Academic", ...). */
-export const getTypeLabel = (project) => projectTypes[project.type]?.label ?? "";
