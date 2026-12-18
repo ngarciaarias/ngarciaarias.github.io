@@ -1,5 +1,5 @@
 .app {
-  font-family: 'Poppins', sans-serif;
+  font-family: "faculty-glyphic", serif;
   line-height: 1.5;
   color: var(--clr-fg);
   background-color: var(--clr-bg);
@@ -8,15 +8,19 @@
 .light {
   --clr-bg: #fcfcfc;
   --clr-bg-alt: #fff;
+  --clr-bg-alt2: #fdf2f2;
   --clr-fg: #555;
   --clr-fg-alt: #444;
-  --clr-primary: #2978b5;
+  /* --clr-primary:#AD2C21; */
+  --clr-primary: #B7565B;
+  /* --clr-primary: #2978b5; */
   --shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 }
 
 .dark {
   --clr-bg: #23283e;
   --clr-bg-alt: #2a2f4c;
+  --clr-bg-alt2: #313658;
   --clr-fg: #bdbddd;
   --clr-fg-alt: #cdcdff;
   --clr-primary: #90a0d9;
@@ -89,6 +93,7 @@ main {
   font-size: 0.9rem;
   text-transform: lowercase;
   transition: transform 0.2s ease-in-out;
+  border-radius: 5px;
 }
 
 .btn--outline {
