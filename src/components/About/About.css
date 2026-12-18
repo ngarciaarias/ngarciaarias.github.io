@@ -48,7 +48,7 @@
   height: 180px;
   border-radius: 70%;   /* round profile */
   object-fit: cover;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  /* box-shadow: 0 4px 10px rgba(0,0,0,0.15); */
 }
 
 .about__intro {
