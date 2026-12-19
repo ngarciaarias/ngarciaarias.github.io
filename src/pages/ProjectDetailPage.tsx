@@ -25,13 +25,13 @@ const ProjectDetailPage = () => {
 
   return (
     <PageWrapper className='section proj-detail'>
-      {/* Order: hero, highlight, about, process, contributions, links, media, prev/next */}
+      {/* Order: hero, highlight,links,  about, process, contributions, media, prev/next */}
       <ProjectHero project={project} />
       <ProjectHighlight project={project} />
+      <ProjectLinks project={project} />
       <ProjectAbout project={project} />
       <ProjectProcess project={project} />
       <ProjectContributions project={project} />
-      <ProjectLinks project={project} />
       <ProjectMedia project={project} />
       <ProjectNav project={project} />
     </PageWrapper>

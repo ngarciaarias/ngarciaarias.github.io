@@ -61,6 +61,46 @@ export const ProjectHighlight = ({ project }: SectionProps) => {
     </aside>
   )
 }
+/** Tools used + external links. Links with a null url are skipped. */
+export const ProjectLinks = ({ project }: SectionProps) => {
+  // The `link is ...` type guard tells TS that url is a string afterwards.
+  const links = project.links.filter(
+    (l): l is typeof l & { url: string } => hasText(l.url)
+  )
+  if (!project.tools.length && !links.length) return null
+
+  return (
+    <section className='proj-block' data-animate='block'>
+      {project.tools.length > 0 && (
+        <>
+          <h3 className='proj-block__title'>Tools</h3>
+          <ul className='proj-tags'>
+            {project.tools.map((t) => (
+              <li key={t} className='proj-tag'>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {links.length > 0 && (
+        <>
+          <h3 className='proj-block__title'>Links</h3>
+          <ul className='proj-links'>
+            {links.map((l) => (
+              <li key={l.url}>
+                {/* External: new tab; noopener protects against tab hijacking. */}
+                <a href={l.url} target='_blank' rel='noopener noreferrer' className='link'>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  )
+}
 
 /** Overview paragraphs (empty strings are filtered out). */
 export const ProjectAbout = ({ project }: SectionProps) => {
@@ -112,46 +152,7 @@ export const ProjectContributions = ({ project }: SectionProps) => {
   )
 }
 
-/** Tools used + external links. Links with a null url are skipped. */
-export const ProjectLinks = ({ project }: SectionProps) => {
-  // The `link is ...` type guard tells TS that url is a string afterwards.
-  const links = project.links.filter(
-    (l): l is typeof l & { url: string } => hasText(l.url)
-  )
-  if (!project.tools.length && !links.length) return null
 
-  return (
-    <section className='proj-block' data-animate='block'>
-      {project.tools.length > 0 && (
-        <>
-          <h3 className='proj-block__title'>Tools</h3>
-          <ul className='proj-tags'>
-            {project.tools.map((t) => (
-              <li key={t} className='proj-tag'>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {links.length > 0 && (
-        <>
-          <h3 className='proj-block__title'>Links</h3>
-          <ul className='proj-links'>
-            {links.map((l) => (
-              <li key={l.url}>
-                {/* External: new tab; noopener protects against tab hijacking. */}
-                <a href={l.url} target='_blank' rel='noopener noreferrer' className='link'>
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
-  )
-}
 
 /** Gallery. Renders nothing until `media` has items. */
 export const ProjectMedia = ({ project }: SectionProps) => {

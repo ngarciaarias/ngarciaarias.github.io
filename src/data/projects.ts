@@ -43,7 +43,7 @@ export const projects: Project[] = [
         tagline: "TODO",
         category: "interactive-data-tools",
         featured: true,
-        order: null,
+        order: 1,
 
         type: "paid",
         typeNote: null,
@@ -90,6 +90,12 @@ export const projects: Project[] = [
         ],
 
         media: [
+             {
+                type: "image",
+                src: "/images/dashboard-graphic-pixabay.svg", 
+                alt: "dashboard",
+                isCover: true
+            }
             // TODO: add images. Example shape:
             // { type: "image", src: "/images/boat-dashboard.png", alt: "Boat cleaning products dashboard", caption: "The public-facing dashboard", isCover: true },
             // { type: "image", src: "/images/boat-dashboard-theme.png", alt: "Default vs branded Superset theme", caption: "Default theme vs. PSF-branded theme" },
@@ -101,7 +107,7 @@ export const projects: Project[] = [
         title: "BC Contaminants Atlas",
         tagline: "TODO",
         category: "interactive-data-tools",
-        featured: true,
+        featured: false,
         order: null,
 
         type: "paid",
@@ -149,6 +155,12 @@ export const projects: Project[] = [
         ],
 
         media: [
+             {
+                type: "image",
+                src: "/images/dashboard-graphic-pixabay.svg", 
+                alt: "dashboard",
+                isCover: true
+            }
             // TODO: add images. Example shape:
             // { type: "image", src: "/images/boat-dashboard.png", alt: "Boat cleaning products dashboard", caption: "The public-facing dashboard", isCover: true },
             // { type: "image", src: "/images/boat-dashboard-theme.png", alt: "Default vs branded Superset theme", caption: "Default theme vs. PSF-branded theme" },
@@ -162,7 +174,7 @@ export const projects: Project[] = [
             "An interactive public dashboard for browsing research on boat cleaning products and minimal-impact cleaning.",
         category: "interactive-data-tools",
         featured: true,
-        order: 1,
+        order: 3,
 
         type: "paid",
         typeNote: null,
@@ -222,6 +234,12 @@ export const projects: Project[] = [
         ],
 
         media: [
+            {
+                type: "image",
+                src: "/images/dashboard-graphic-pixabay.svg", 
+                alt: "dashboard",
+                isCover: true
+            }
             // TODO: add images. Example shape:
             // { type: "image", src: "/images/boat-dashboard.png", alt: "Boat cleaning products dashboard", caption: "The public-facing dashboard", isCover: true },
             // { type: "image", src: "/images/boat-dashboard-theme.png", alt: "Default vs branded Superset theme", caption: "Default theme vs. PSF-branded theme" },
@@ -285,6 +303,12 @@ export const projects: Project[] = [
         ],
 
         media: [
+             {
+                type: "image",
+                src: "/images/code-icon.svg", 
+                alt: "coding-cover-img",
+                isCover: true
+            }
             // TODO: screenshot of the results workspace with a highlighted code range;
             // a short screen recording would work well here.
             // { type: "video", src: "/videos/complexity-demo.mp4", alt: "...", caption: "..." },
@@ -298,7 +322,7 @@ export const projects: Project[] = [
         tagline:
             "A design research project exploring how to help renters make more informed housing decisions.",
         category: "design-research",
-        featured: true,
+        featured: false,
         order: 3,
 
         type: "academic",
@@ -372,6 +396,30 @@ export const projects: Project[] = [
         ],
 
         media: [
+            {
+                type: "image",
+                src: "/images/VSP-cover.svg", 
+                alt: "dashboard",
+                isCover: true
+            },
+            {
+                type: "image",
+                src: "/images/VSP-platform-screenshot-mobile-1.png", 
+                alt: "mobile-layout-preview",
+                isCover: false
+            },
+            {
+                type: "image",
+                src: "/images/VSP-platform-screenshot-desktop-1.png", 
+                alt: "desktop-layout-preview-1",
+                isCover: false
+            },
+            // {
+            //     type: "image",
+            //     src: "/images/VSP-platform-screenshot-desktop-2.png", 
+            //     alt: "desktop-layout-preview-2",
+            //     isCover: false
+            // }
             // TODO: prototype screens, an affinity diagram or theme map, an interaction plot
         ],
     },

@@ -7,7 +7,7 @@
 dist
 # testing
 /coverage
-
+/admin
 # production
 /build
 
