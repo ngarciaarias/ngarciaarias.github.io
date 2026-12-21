@@ -54,6 +54,12 @@ export interface Category {
   order: number
 }
 
+export interface ProjectEmbed {
+  title: string, //an accesible name for the iframe
+  url: string, // the Figma share link
+  aspectRatio?: string, // CSS ratio, ex: 16/10 for default or 9/16 for phones
+  maxWidth?: string // optional
+}
 export interface Project {
   id: string // used in the URL: /projects/:id
   title: string
@@ -76,4 +82,5 @@ export interface Project {
   process: ProcessStep[] | null
   links: ProjectLink[]
   media: MediaItem[]
+  embeds?: ProjectEmbed[]
 }

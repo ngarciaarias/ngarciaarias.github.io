@@ -11,6 +11,7 @@ import {
   ProjectContributions,
   ProjectLinks,
   ProjectMedia,
+  ProjectEmbeds,
   ProjectNav,
 } from '../components/ProjectDetail/ProjectSections'
 import { getProjectById } from '../data/projectHelpers'
@@ -32,6 +33,7 @@ const ProjectDetailPage = () => {
       <ProjectAbout project={project} />
       <ProjectProcess project={project} />
       <ProjectContributions project={project} />
+      <ProjectEmbeds project={project} />
       <ProjectMedia project={project} />
       <ProjectNav project={project} />
     </PageWrapper>

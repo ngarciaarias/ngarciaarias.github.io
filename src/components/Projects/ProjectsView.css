@@ -196,6 +196,13 @@
   color: var(--clr-fg-alt);
 }
 
+.proj-tools__title {
+    font-size: 1.2em;
+}
+
+.proj-tools__links {
+    font-size: 1.2em;
+}
 .proj-steps {
   list-style: none;
   margin: 0;
@@ -233,43 +240,157 @@
 .proj-steps__item p {
   margin: 0;
 }
-
+/* ---------- contributions: subheader + paragraph ---------- */
 .proj-contrib {
+  list-style: none;
   margin: 0;
-  padding-left: 1.2em;
+  padding: 0;
 }
 
-.proj-contrib li {
-  margin-bottom: 0.8em;
+.proj-contrib__item {
+  margin-bottom: 1.6em;
+  padding-left: 1em;
+  border-left: 3px solid var(--clr-primary); /* remove for a plainer look */
 }
 
-.proj-contrib strong {
+.proj-contrib__label {
+  margin: 0 0 0.3em;
+  font-size: 1.1rem;
   color: var(--clr-fg-alt);
 }
 
-.proj-links {
-  gap: 1.5em;
-}
-
-.proj-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.2em;
-}
-
-.proj-gallery__item {
+.proj-contrib__text {
   margin: 0;
 }
 
-.proj-gallery__item img,
-.proj-gallery__item video {
-  width: 100%;
-  display: block;
+/* ---------- gallery: uniform thumbnail tiles ---------- */
+.proj-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1em;
 }
 
-.proj-gallery__item figcaption {
-  font-size: 0.85rem;
-  margin-top: 0.4em;
+/* Every tile has the same 4:3 shape, whatever the image's own proportions. */
+.proj-thumb {
+  position: relative;
+  display: block;
+  padding: 0;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--clr-bg-alt);
+  /* border: 1px solid var(--clr-fg); */
+  border-radius:10px;
+  box-shadow: var(--shadow);
+}
+
+/* `cover` fills the tile and crops. Switch to `contain` to show whole images
+   (e.g. screenshots with text) with empty bars around them. */
+.proj-thumb img,
+.proj-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none; /* clicks go to the button */
+}
+
+.proj-thumb:hover,
+.proj-thumb:focus-visible {
+  border-color: var(--clr-primary);
+}
+
+.proj-thumb:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 2px;
+}
+
+.proj-thumb__play {
+  position: absolute;
+  right: 0.6em;
+  bottom: 0.6em;
+  padding: 0.2em 0.6em;
+  font-size: 0.8rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- lightbox ---------- */
+/* Dark backdrop in both themes, so its colors are fixed rather than themed.
+   Centered with flexbox (no transform), so GSAP can animate it later. */
+.proj-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5em 4em;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.proj-lightbox__content {
+  margin: 0;
+  max-width: 100%;
+  text-align: center;
+  color: #fff;
+}
+
+.proj-lightbox__content img,
+.proj-lightbox__content video {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.proj-lightbox__content figcaption {
+  margin-top: 0.8em;
+  font-size: 0.9rem;
+}
+
+.proj-lightbox__btn {
+  position: absolute;
+  cursor: pointer;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  width: 2.4em;
+  height: 2.4em;
+}
+
+.proj-lightbox__btn:hover,
+.proj-lightbox__btn:focus-visible {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.proj-lightbox__close {
+  top: 1em;
+  right: 1em;
+}
+
+.proj-lightbox__prev,
+.proj-lightbox__next {
+  top: 50%;
+  margin-top: -1.2em; /* centers vertically without using transform */
+}
+
+.proj-lightbox__prev {
+  left: 1em;
+}
+
+.proj-lightbox__next {
+  right: 1em;
+}
+
+@media (max-width: 600px) {
+  .proj-lightbox {
+    padding: 3.5em 1em;
+  }
+  .proj-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .proj-pager {
@@ -288,4 +409,47 @@
   .proj-pager {
     flex-direction: column;
   }
+}
+
+/* ---------- link icons ---------- */
+.proj-link__icon {
+  vertical-align: -0.125em; /* lines the icon up with the text baseline */
+  margin: 0 0.35em;
+}
+
+/* Text for screen readers only (the arrow/logo is purely visual). */
+.proj-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- embedded prototypes ---------- */
+.proj-embed {
+  margin: 0 auto 1.5em;
+}
+
+.proj-embed__frame {
+  width: 100%;
+  border: 1px solid var(--clr-fg);
+  box-shadow: var(--shadow);
+  background-color: var(--clr-bg-alt);
+}
+
+.proj-embed__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.proj-embed figcaption {
+  margin-top: 0.6em;
+  font-size: 0.85rem;
 }

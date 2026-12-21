@@ -26,7 +26,7 @@ const ProjectsPreview = () => {
 
       <div className='proj-center'>
         <Link to='/projects' className='btn btn--outline'>
-          View all projects
+          View more projects
         </Link>
       </div>
     </section>
