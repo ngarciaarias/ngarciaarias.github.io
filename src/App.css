@@ -170,7 +170,7 @@ main {
   --grain-blend: multiply;
 }
 .dark {
-  --grain-opacity: 0.1;
+  --grain-opacity: 0.09;
   --grain-blend: screen;
 }
 

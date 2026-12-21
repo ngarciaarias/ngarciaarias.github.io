@@ -139,13 +139,56 @@
   margin-top: 3em;
 }
 
+/* ---------- collapsible category ---------- */
 .proj-category__title {
-  margin: 0 0 0.3em;
+  margin: 0;
   color: var(--clr-fg-alt);
 }
 
+/* The whole heading row is the clickable button. */
+.proj-category__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.6em 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--clr-fg);
+}
+
+.proj-category__toggle:hover,
+.proj-category__toggle:focus-visible {
+  color: var(--clr-primary);
+}
+
+.proj-category__toggle:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 2px;
+}
+
+.proj-category__count {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--clr-fg);
+}
+
+/* The chevron points down when closed and flips up when open. It is a small
+   decorative icon, not one of the elements GSAP is expected to animate. */
+.proj-category__chevron {
+  flex-shrink: 0;
+}
+
+.proj-category__chevron.is-open {
+  transform: rotate(180deg);
+}
+
 .proj-category__desc {
-  margin: 0 0 1.2em;
+  margin: 1em 0 1.2em;
 }
 
 /* ---------- detail page ---------- */

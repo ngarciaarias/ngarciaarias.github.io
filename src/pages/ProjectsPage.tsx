@@ -1,5 +1,6 @@
 // src/pages/ProjectsPage.tsx
 // Standalone page: every project, grouped into category sections.
+import {useState} from 'react'
 import PageWrapper from '../components/Layout/PageWrapper'
 import CategorySection from '../components/Projects/CategorySection'
 import { getSortedCategories, getProjectsByCategory } from '../data/projectHelpers'
@@ -10,12 +11,35 @@ const ProjectsPage = () => {
     .map((category) => ({ category, items: getProjectsByCategory(category.id) }))
     .filter((g) => g.items.length > 0)
 
+  // Ids of the categories that are currently open. A Set makes "is it open?"
+  // and add/remove simple. All categories start open; to start them collapsed,
+  // change the initial value to `new Set()`.
+  const [openIds, setOpenIds] = useState<Set<string>>(
+    () => new Set(groups.map((g) => g.category.id))
+  )
+
+    // Open if closed, close if open. We copy the Set because React only
+  // re-renders when state is replaced, not when the old Set is mutated.
+  const toggle = (id: string) =>
+    setOpenIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+
+
   // Smooth-scroll to a category. We use buttons, NOT "#id" links, because
   // HashRouter would read "#id" as a route change.
-  const jumpTo = (id: string) =>
-    document
-      .getElementById(`category-${id}`)
-      ?.scrollIntoView({ behavior: 'smooth' })
+  const jumpTo = (id: string) => {
+     setOpenIds((prev) => new Set(prev).add(id))
+    requestAnimationFrame(() =>
+      document
+        .getElementById(`category-${id}`)
+        ?.scrollIntoView({ behavior: 'smooth' })
+    )
+  }
+    
 
   return (
     <PageWrapper className='section'>
@@ -39,8 +63,14 @@ const ProjectsPage = () => {
         </nav>
       )}
 
-      {groups.map(({ category, items }) => (
-        <CategorySection key={category.id} category={category} projects={items} />
+       {groups.map(({ category, items }) => (
+        <CategorySection
+          key={category.id}
+          category={category}
+          projects={items}
+          isOpen={openIds.has(category.id)}
+          onToggle={() => toggle(category.id)}
+        />
       ))}
     </PageWrapper>
   )

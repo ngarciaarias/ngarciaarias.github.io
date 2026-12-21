@@ -9,7 +9,7 @@
 //   Type | Type - a "union": the value must be one of the listed options.
 
 /** The only allowed values for a project's `type` field. */
-export type ProjectType = 'paid' | 'academic' | 'personal'
+export type ProjectType = 'paid' | 'academic' | 'personal' | 'other'
 
 export interface ProjectDates {
   start: string | null // ISO "YYYY-MM", used for sorting

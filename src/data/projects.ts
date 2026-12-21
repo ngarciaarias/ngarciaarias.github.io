@@ -13,6 +13,7 @@ export const projectTypes: Record<ProjectType, { label: string }> = {
     paid: { label: "Paid role" },
     academic: { label: "Academic" },
     personal: { label: "Personal" },
+    other: { label: "Academic/Personal" },
 };
 
 export const categories: Category[] = [
@@ -114,10 +115,6 @@ export const projects: Project[] = [
         ],
        
     },
-    /**
-     * <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/proto/UjStnLF5aD9mqZlIwvFDow/cpsc444figma?node-id=424-1971&p=f&scaling=min-zoom&content-scaling=fixed&page-id=273%3A759&starting-point-node-id=424%3A1971&show-proto-sidebar=1&embed-host=share" allowfullscreen></iframe>
-     */
-    // ---------------------------------------------------------------------------
     {
         id: "contaminants-atlas",
         title: "BC Contaminants Atlas",
@@ -232,7 +229,7 @@ export const projects: Project[] = [
             display: null, // TODO: e.g. "May 2024 – Dec 2024"
         },
 
-        tools: ["Apache Superset", "CSS", "HTML", "Data visualization", "Stakeholder collaboration"],
+        tools: ["Apache Superset", "CSS", "HTML", "Data visualization",],
 
         about: [
             "PSF's Marine Science Team partnered with the Chemistry Department at Vancouver Island University to build a searchable dataset of boat cleaning product information, along with advice on cleaning in ways that minimize harm to the marine environment.",
@@ -304,7 +301,7 @@ export const projects: Project[] = [
         featured: true,
         order: 2,
 
-        type: "academic",
+        type: "other",
         typeNote: "Academic team project, later extended into a web app as a personal project",
         organization: "UBC, CPSC 410: Advanced Software Engineering",
         role: null, // TODO: optional, e.g. "Developer"
