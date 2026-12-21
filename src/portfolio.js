@@ -11,8 +11,9 @@ const about = {
   picture: 'sketchbook-cover.svg',
 
   description:
-    'Super cool and awesome.',
+    "I am an early career professional, recently graduated from UBC with a Bachelor of Arts in Computer Science. I invite you to browse through some of the projects I have had the pleasure to be a part of!",
   // resume: 'https://example.com',
+  note: "Note: This website is still under construction. I am actively working on developing a visual aesthetic that I feel represents me as a person. I hope to integrate more animations as well!",
   social: {
     linkedin: 'https://www.linkedin.com/in/natalia-garcia-arias/',
     // github: 'https://github.com',
@@ -32,9 +33,15 @@ const skills = [
   'JavaScript',
   'TypeScript',
   'React',
-  'Redux',
   'Git',
   'CI/CD',
+  'Java',
+  'Python',
+  'C/C++',
+  'SQL',
+  'R',
+  'Linux',
+  'Docker',
 ]
 
 const contact = {

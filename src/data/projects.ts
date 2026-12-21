@@ -40,7 +40,7 @@ export const projects: Project[] = [
     {
         id: "restoration-atlas",
         title: "Community Salmon Restoration Atlas",
-        tagline: "TODO",
+        tagline: "An interactive map for viewing salmon habitat restoration projects in BC.",
         category: "interactive-data-tools",
         featured: true,
         order: 1,
@@ -62,21 +62,22 @@ export const projects: Project[] = [
             "",
         ],
 
-        highlight:null,
+        highlight: null,
 
         contributions: [
             {
                 label: "Data Extraction and Standards Development",
-                text: "Manually extracted information from Community Salmon Program Project reports for the purpose of developing data standards for Restoration Project Data collection (shared initiative with DFO). Conducted research on various automated PDF data extraction methods to enhance efficiency."
+                text: "When I was first hired at PSF, this was my main responsibility. I started by supporting their efforts for developing data standards for salmon habitat restoration project information. Since I did not come from a marine biology or conservation background, I appreciated the opportunity to learn something new! I began by working on a Data Dictionary, which outlined the kind of data that would populate the Restoration Atlas dataset. Once these standards were set, I manually reviewed project reports from restoration projects funded by the Community Salmon Program. While doing this, I also conducted research on various automated PDF data extraction methods to enhance efficiency."
+            },
+             {
+                label: "Data processing pipeline",
+                text: "While the dataset was being populated, I worked in parallel, with guidance from my supervisor, to set up the data pipeline for the atlas. I learned how to use FME Form to create reusable data transformation workflows that transformed the source Excel sheet into a geodatabase, to be used as the data source for the atlas web map and application."
             },
             {
                 label: "Design",
-                text: "Designed, developed, and deployed the first draft of the Restoration Atlas Prototype Web Application using Esri Web Experience Builder."
-            }, 
-            {
-                label: "Data processing pipeline",
-                text: "Used ArcGIS Pro software to conduct various geoprocessing operations and create the Restoration Atlas Sample Web Map, to be embedded in the Restoration Atlas Prototype Web Application.",
-            }
+                text: "After having familiarized myself with the kind of information that the atlas needed to show, I supported the design and development of the Restoration Atlas Prototype Web Application. I first needed to evaluate whether the application should be built using Esri Web Experience Builder or our newly built Apache Supserset platform. Because the platform needed to support an interactive map and responsive project view, we went with Experience Builder. I quickly learned how to work with the Esri ecosystem to create a prototype web application for the Atlas. I presented this prototype to the Community Salmon Program team at the end of my co-op term for our first design review, noting feedback and next steps to take into my role as Software Implementation Technician in the fall. "
+            },
+           
         ],
 
         process: null,
@@ -87,25 +88,40 @@ export const projects: Project[] = [
                 url: "https://marinedata.psf.ca/atlases/restoration-atlas/",
                 kind: "project information",
             },
+             {
+                label: "PSF August 2024 Newsletter",
+                url: "https://marinedata.psf.ca/wp-content/uploads/PSF-MarineDataCentre-Newsletter-Sept2024-Screen.pdf",
+                kind: "article",
+            }
         ],
 
         media: [
-             {
+            {
                 type: "image",
-                src: "/images/dashboard-graphic-pixabay.svg", 
+                src: "/images/restoration-atlas-screenshot.png",
                 alt: "dashboard",
                 isCover: true
+            },
+            {
+                type: "image",
+                src: "/images/restoration-atlas-project-full-view-screenshot.png",
+                alt: "restoration atlas project full view screenshot",
+                isCover: false
             }
             // TODO: add images. Example shape:
             // { type: "image", src: "/images/boat-dashboard.png", alt: "Boat cleaning products dashboard", caption: "The public-facing dashboard", isCover: true },
             // { type: "image", src: "/images/boat-dashboard-theme.png", alt: "Default vs branded Superset theme", caption: "Default theme vs. PSF-branded theme" },
         ],
+       
     },
+    /**
+     * <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/proto/UjStnLF5aD9mqZlIwvFDow/cpsc444figma?node-id=424-1971&p=f&scaling=min-zoom&content-scaling=fixed&page-id=273%3A759&starting-point-node-id=424%3A1971&show-proto-sidebar=1&embed-host=share" allowfullscreen></iframe>
+     */
     // ---------------------------------------------------------------------------
     {
         id: "contaminants-atlas",
         title: "BC Contaminants Atlas",
-        tagline: "TODO",
+        tagline: "An interactive atlas that maps contaminant sampling across the Salish Sea and gives researchers, consultants, and the public easier access to the underlying data.",
         category: "interactive-data-tools",
         featured: false,
         order: null,
@@ -124,23 +140,47 @@ export const projects: Project[] = [
         tools: ["Esri Web Experience Builder", "Excel", "ArcGIS Pro", "FME Form"], //todo: finalize
 
         about: [
-            "",
+            "The BC Contaminants Atlas is a collection of georeferenced environmental samples taken for contaminants analysis in the Salish Sea. The data come from a wide range of sources, including peer-reviewed literature, reports, environmental impact assessments, and government monitoring programs, and every catalogued dataset has a metadata record in an accompanying data portal.",
+            "The Atlas is not meant to be a comprehensive picture of contaminant concentrations. Its goal is to make the data easier to access for researchers, environmental consultants, and the general public. It pairs an interactive map of sampling efforts over time with other sources of contaminant information in BC, along with tools for engaging with the issue, in the hope of raising awareness of marine contaminants and supporting further scientific work.",
         ],
 
-        highlight:null,
+        highlight: {
+            label: "Newsletter Feature",
+            text: "I was personally featured in the Marine Data Centre's August 2024 newsletter, where my contributions to the organization as a co-op student are recognized and my transition to Software Implementation Technician is announced!"
+        },
 
         contributions: [
-            {
-                label: "Data Extraction and Standards Development",
-                text: "Manually extracted information from Community Salmon Program Project reports for the purpose of developing data standards for Restoration Project Data collection (shared initiative with DFO). Conducted research on various automated PDF data extraction methods to enhance efficiency."
+            // {
+            //     label: "Data Extraction and Standards Development",
+            //     text: "Manually extracted information from Community Salmon Program Project reports for the purpose of developing data standards for Restoration Project Data collection (shared initiative with DFO). Conducted research on various automated PDF data extraction methods to enhance efficiency."
+            // },
+            // {
+            //     label: "Design",
+            //     text: "Designed, developed, and deployed the first draft of the Restoration Atlas Prototype Web Application using Esri Web Experience Builder."
+            // }, 
+            // {
+            //     label: "Data processing pipeline",
+            //     text: "Used ArcGIS Pro software to conduct various geoprocessing operations and create the Restoration Atlas Sample Web Map, to be embedded in the Restoration Atlas Prototype Web Application.",
+            // }
+             {
+                label: "Data Cleaning and Restructuring",
+                text: "After receiving a working dataset from a project predecessor, I worked with a team member to clean up the data and restructure it to follow Darwin Core Standards. We modified variable names, introduced uniqueIDs for identifying sampling events and linked them to their respective project/program information. I carefully reviewed the table of information sources to identify any duplicates or errors in the data. "
             },
             {
-                label: "Design",
-                text: "Designed, developed, and deployed the first draft of the Restoration Atlas Prototype Web Application using Esri Web Experience Builder."
-            }, 
-            {
                 label: "Data processing pipeline",
-                text: "Used ArcGIS Pro software to conduct various geoprocessing operations and create the Restoration Atlas Sample Web Map, to be embedded in the Restoration Atlas Prototype Web Application.",
+                text: "Used ArcGIS Pro (Mapping) and FME Form (ETL) to conduct various geoprocessing operations and create the Contaminants Web Map, to be embedded in the Contaminants Atlas Prototype Web Application.",
+            },
+            {
+                label: " Atlas first draft",
+                text: "I supported project lead with the design and implementation of the atlas' first draft. I added a timeline to demonstrate the shift in sampling efforts across the years. I also added a cluster view and cluster summaries.  "
+            },
+             {
+                label: "Project webpage",
+                text: "Supported the project lead in the content planning for the Atlas project webpage on the Marine Data Centre website. "
+            },
+             {
+                label: "Engagement",
+                text: "I had the pleasure to take part in meetings with leading scientists in contaminants and discuss the state of the field in British Columbia, as well as potential areas of collaboration."
             }
         ],
 
@@ -152,12 +192,17 @@ export const projects: Project[] = [
                 url: "https://marinedata.psf.ca/atlases/contaminants-atlas/",
                 kind: "project information",
             },
+            {
+                label: "PSF August 2024 Newsletter",
+                url: "https://marinedata.psf.ca/wp-content/uploads/PSF-MarineDataCentre-Newsletter-Sept2024-Screen.pdf",
+                kind: "article",
+            }
         ],
 
         media: [
-             {
+            {
                 type: "image",
-                src: "/images/dashboard-graphic-pixabay.svg", 
+                src: "/images/contaminants-atlas-screenshot.png",
                 alt: "dashboard",
                 isCover: true
             }
@@ -201,21 +246,14 @@ export const projects: Project[] = [
 
         contributions: [
             {
-                label: "Design lead",
-                text: "Led the design of the dashboard, a responsibility I was offered because of my web design background and how quickly I pick up new tools.",
+                label: "Design",
+                text: "While I was initially hired to support the Restoration and Contaminants Atlas projects, my initiative and ability to pick up new tools helped me take on this extra opportunity. I quickly faimilarized myself with a newly deployed Apache Superset data visualization platform, which was set up by a team member. Under the guidance of the platform developer, my team, and the researchers involved, I helped implement the dashboard. I collected feedback from project leads and researchers throughout, and turned it into design changes. I worked with the platform's developer to request features and modifications the dashboard needed.",
             },
             {
-                label: "Platform branding",
-                text: "Taught myself the internals of the team's newly deployed Apache Superset platform. Reverse-engineered its sparsely documented CSS structure to build custom templates that apply PSF branding across dashboards.",
+                label: "Problem-solving",
+                text: "Setting up the custom interactive graphs was quite simple. The challenge lied in the styling of the dashboard. At the time, the styling capabilities were still in early development, which meant a sparsely documented CSS selector guide and prompted some tinkering. I was able to reverse-engineer their selector naming using the browser developer tools!",
             },
-            {
-                label: "Feedback loop",
-                text: "Collected feedback from project leads and researchers throughout, and turned it into design changes.",
-            },
-            {
-                label: "Collaboration",
-                text: "Worked with the platform's developer to request features and modifications the dashboard needed.",
-            },
+    
         ],
 
         process: null,
@@ -227,16 +265,26 @@ export const projects: Project[] = [
                 kind: "demo",
             },
             {
+                label: "Project Newsletter",
+                url: "https://marinescience.psf.ca/wp-content/uploads/2024/06/2024PSF-BoatCleaning-Newsletter-Screen.pdf",
+                kind:"article"
+            },
+            {
                 label: "National Observer coverage",
                 url: "https://www.nationalobserver.com/2024/12/02/news/scientists-boat-owners-greener-maintenance",
                 kind: "article",
             },
+             {
+                label: "PSF August 2024 Newsletter",
+                url: "https://marinedata.psf.ca/wp-content/uploads/PSF-MarineDataCentre-Newsletter-Sept2024-Screen.pdf",
+                kind: "article",
+            }
         ],
 
         media: [
             {
                 type: "image",
-                src: "/images/dashboard-graphic-pixabay.svg", 
+                src: "/images/cleaning-products-dashboard-screenshot.png",
                 alt: "dashboard",
                 isCover: true
             }
@@ -249,7 +297,7 @@ export const projects: Project[] = [
     // ---------------------------------------------------------------------------
     {
         id: "java-complexity-analyzer",
-        title: "Java Code Complexity Analyzer",
+        title: "Code Complexity Analysis Tool",
         tagline:
             "A web tool that analyzes Java code and shows where it is most complex, with refactoring suggestions linked to the exact lines.",
         category: "web-applications",
@@ -271,27 +319,23 @@ export const projects: Project[] = [
 
         about: [
             "This began as a team project in UBC's Advanced Software Engineering course. With two other developers, I designed and built a static analysis tool that estimates the behavioural complexity of Java methods from their control flow.",
-            "The original result was a JavaFX desktop app. I later rebuilt it as a web application so anyone can try it in the browser.",
+            "The original result was a JavaFX desktop app. I later rebuilt it as a web application so anyone can try it in the browser. This web application is now live (linked above).",
         ],
 
         highlight: null,
 
         contributions: [
             {
-                label: "Team project",
-                text: "Co-designed the system and its modular architecture, reviewed recent academic literature on complexity metrics to guide our approach, and coordinated parallel development through weekly meetings.",
+                label: "Team leadership",
+                text: "Given my leadership experience, I naturally stepped into a team leader role. I led the inital system design, ensuring that it was decomposed into modular components and development tasks, enabling separate testing, smooth adaptation to changes and easier final integration. I reviewed recent academic literature on complexity metrics to guide our approach, and coordinated parallel development through weekly meetings.",
             },
             {
-                label: "Backend",
-                text: "Turned the existing analysis engine into a REST API with Spring Boot. It accepts uploaded .java files and returns a JSON report of class and method metrics, refactoring hints, and an overall complexity score. Reused the original parsing and metric logic and fixed a pipeline bug that was preventing structural refactoring hints from being generated.",
+                label: "Backend development",
+                text: "I implemented the parsing module, control flow graph module, and some analysis functionality during initial development. Once the course was over, I turned the existing analysis engine into a REST API with Spring Boot. It accepts uploaded .java files and returns a JSON report of class and method metrics, refactoring hints, and an overall complexity score. Reused the original parsing and metric logic and fixed a pipeline bug that was preventing structural refactoring hints from being generated. In preparation for deployment, I set up a Docker file.",
             },
             {
-                label: "Frontend",
-                text: "Built a React + TypeScript interface to replace the desktop GUI. Users can upload their own files or try built-in samples, then explore a results dashboard with class and method breakdowns (cyclomatic complexity, nesting depth, lines of code, execution paths).",
-            },
-            {
-                label: "Source viewer",
-                text: "Selecting a refactoring suggestion jumps to the relevant code and highlights the affected range.",
+                label: "Frontend development",
+                text: "Built a React + TypeScript interface to replace the desktop GUI. Only minor modification to the original GUI were made, with an addition of an interactive bar chart (using D3.js). Users can upload their own files or try built-in samples, then explore a results dashboard with class and method breakdowns (cyclomatic complexity, nesting depth, lines of code, execution paths).",
             },
         ],
 
@@ -299,15 +343,21 @@ export const projects: Project[] = [
 
         links: [
             { label: "Live demo", url: "https://java-complexity-analyser.vercel.app/", kind: "demo" }, // TODO
-            { label: "GitHub repo", url: "https://github.com/ngarciaarias/java-complexity-analyser", kind: "code" }, // TODO: put full technical breakdown in the README
+            { label: "GitHub repo", url: "https://github.com/ngarciaarias/java-complexity-analyser", kind: "code" }, 
         ],
 
         media: [
-             {
+            {
                 type: "image",
-                src: "/images/code-icon.svg", 
+                src: "/images/complexity-analysis-screenshot.png",
                 alt: "coding-cover-img",
                 isCover: true
+            },
+            {
+                type: "image",
+                src: "/images/bar-chart-screenshot.png",
+                alt: "A screenshot of the platform with a focus on the bar chart.",
+                isCover: false
             }
             // TODO: screenshot of the results workspace with a highlighted code range;
             // a short screen recording would work well here.
@@ -328,7 +378,7 @@ export const projects: Project[] = [
         type: "academic",
         typeNote: "Advanced HCI Methods capstone",
         organization: "UBC, Advanced HCI Methods",
-        role: "Team Member", 
+        role: "Team Member",
         teamSize: 6,
         dates: {
             start: "2026-01",
@@ -340,7 +390,7 @@ export const projects: Project[] = [
 
         about: [
             "For my Advanced HCI Methods capstone, my team ran a complete design research cycle on a real problem: renters in Vancouver often struggle to make sense of housing documents before they commit.",
-            "We moved from research to prototype to experiment, documenting each stage along the way.",
+            "We moved from research to prototype to experiment, documenting each stage along the way. For a detailed run-through of each stage of our project, feel free to browse through our blog posts, linked above. ",
         ],
 
         highlight: {
@@ -380,7 +430,7 @@ export const projects: Project[] = [
                 label: "Field study planning and execution",
                 text: "Brainstormed focal points and interview questions. Coordinated interview with Vancouver Tenant's Union member. Conducted 2 interviews: 1 as interviewer and another as note-taker"
             },
-            { 
+            {
                 label: "Prototyping",
                 text: "Contributed to prototype development process throughout entire design cycle (low-medium fidelity). Specifically, the designs for the lease flag identification page (low-fi) and mobile medium fidelity prototype for menu option A."
             },
@@ -396,23 +446,23 @@ export const projects: Project[] = [
         ],
 
         media: [
+            // {
+            //     type: "image",
+            //     src: "/images/VSP-cover.svg", 
+            //     alt: "dashboard",
+            //     isCover: true
+            // },
             {
                 type: "image",
-                src: "/images/VSP-cover.svg", 
-                alt: "dashboard",
-                isCover: true
-            },
-            {
-                type: "image",
-                src: "/images/VSP-platform-screenshot-mobile-1.png", 
+                src: "/images/VSP-platform-screenshot-mobile-1.png",
                 alt: "mobile-layout-preview",
                 isCover: false
             },
             {
                 type: "image",
-                src: "/images/VSP-platform-screenshot-desktop-1.png", 
+                src: "/images/VSP-platform-screenshot-desktop-1.png",
                 alt: "desktop-layout-preview-1",
-                isCover: false
+                isCover: true
             },
             // {
             //     type: "image",
@@ -422,6 +472,15 @@ export const projects: Project[] = [
             // }
             // TODO: prototype screens, an affinity diagram or theme map, an interaction plot
         ],
+         embeds: [
+            {
+                title: "Medium Fidelity Figma Mobile Prototype",
+                // url: "https://embed.figma.com/proto/UjStnLF5aD9mqZlIwvFDow/cpsc444figma?node-id=424-1971&p=f&scaling=min-zoom&content-scaling=fixed&page-id=273%3A759&starting-point-node-id=424%3A1971&show-proto-sidebar=1&embed-host=share",
+                url: "https://www.figma.com/proto/UjStnLF5aD9mqZlIwvFDow/cpsc444figma?node-id=424-1971&p=f&t=MjS7TmRZQeUK9dCP-1&scaling=min-zoom&content-scaling=fixed&page-id=273%3A759&starting-point-node-id=424%3A1971&show-proto-sidebar=1",
+                 aspectRatio: '9 / 16',
+                maxWidth: '420px',
+            }
+        ]
     },
 ];
 
