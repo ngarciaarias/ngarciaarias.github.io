@@ -44,7 +44,7 @@ export const projects: Project[] = [
         tagline: "An interactive map for viewing salmon habitat restoration projects in BC.",
         category: "interactive-data-tools",
         featured: true,
-        order: 1,
+        order: 2,
 
         type: "paid",
         typeNote: null,

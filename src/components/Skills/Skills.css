@@ -1,12 +1,95 @@
-.skills__list {
-  max-width: 450px;
-  width: 95%;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+/* Skills.css
+   Grouped skills. Each group gets an accent color from the variables below;
+   change them to restyle. Colors are never the only cue, because every group
+   also has a text heading, so the section works for color-blind visitors.
+   GSAP NOTE: no transform/opacity/transition on .skills__item or the groups. */
+
+/* Accent colors per theme (lighter in dark mode for contrast). */
+.light {
+  --skill-language: #2f6fb0;
+  --skill-framework: #2e8b6a;
+  --skill-library: #7b4fb0;
+  --skill-tools: #c27a1f;
+  --skill-database: #3a8a9e;
+  --skill-soft: #b05a7a;
 }
 
-.skills__list-item {
-  margin: 0.5em;
+.dark {
+  --skill-language: #7fb2ea;
+  --skill-framework: #6fcfae;
+  --skill-library: #b99be8;
+  --skill-tools: #e6b066;
+  --skill-database: #d675ce;
+  --skill-soft: #e59ab8;
+}
+
+.skills__group--language { --skill-accent: var(--skill-language); }
+.skills__group--framework { --skill-accent: var(--skill-framework); }
+.skills__group--library { --skill-accent: var(--skill-library); }
+.skills__group--tools { --skill-accent: var(--skill-tools); }
+.skills__group--database { --skill-accent: var(--skill-database); }
+.skills__group--soft { --skill-accent: var(--skill-soft); }
+
+.skills__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2em 2.5em;
+}
+
+/* Heading with a small colored marker before it. */
+.skills__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 0.8em;
+  font-size: 1rem;
+  color: var(--clr-fg-alt);
+}
+
+.skills__heading::before {
+  content: '';
+  width: 0.75em;
+  height: 0.75em;
+  background-color: var(--skill-accent);
+}
+
+.skills__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Technical skills: outlined pills with the group's accent color. */
+.skills__items--pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+
+.skills__items--pills .skills__item {
+  padding: 0.3em 0.9em;
+  font-size: 0.9rem;
+  color: var(--clr-fg-alt);
+  background-color: var(--clr-bg-alt);
+  border: 2px solid var(--skill-accent);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+}
+
+/* Soft skills: a plain list with accent bullets, so it reads differently from
+   the "tools I use" pills. */
+.skills__items--list .skills__item {
+  position: relative;
+  padding-left: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+.skills__items--list .skills__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.5em;
+  height: 0.5em;
+  background-color: var(--skill-accent);
 }

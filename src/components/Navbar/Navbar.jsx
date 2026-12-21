@@ -7,9 +7,10 @@ import WbSunnyRoundedIcon from '@mui/icons-material/WbSunnyRounded'
 import MenuIcon from '@mui/icons-material/Menu'
 import CloseIcon from '@mui/icons-material/Close'
 import { ThemeContext } from '../../contexts/theme'
-import { skills, contact } from '../../portfolio'
+//import { skills, contact } from '../../portfolio'
 import './Navbar.css'
-
+import { contact } from '../../portfolio'
+import { hasSkills } from '../../data/skills'
 const Navbar = () => {
   const [{ themeName, toggleTheme }] = useContext(ThemeContext)
   const [showNavList, setShowNavList] = useState(false)
@@ -34,7 +35,7 @@ const Navbar = () => {
         </li>
 
         {/* CHANGED: go to the home page, then ScrollManager scrolls to #skills. */}
-        {skills.length ? (
+        {hasSkills() ? (
           <li className='nav__list-item'>
             <Link
               to='/'
