@@ -12,6 +12,7 @@ import HomePage from './pages/HomePage'
 import ProjectsPage from './pages/ProjectsPage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
 import NotFoundPage from './pages/NotFoundPage'
+import LogoLoader from './components/Logo/LogoLoader'
 import './App.css'
 
 const App = () => {
@@ -23,6 +24,7 @@ const App = () => {
     <HashRouter>
       {/* The theme class stays on the root div, so every page gets dark/light. */}
       <div id='top' className={`${themeName} app`}>
+        <LogoLoader/>
         <Header />
         <ScrollManager />
 

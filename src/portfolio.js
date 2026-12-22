@@ -8,7 +8,7 @@ const about = {
   // all the properties are optional - can be left empty or deleted
   name: 'Natalia',
   // role: 'Front End Engineer',
-  picture: 'sketchbook-cover.svg',
+  picture: 'logo.svg',
 
   description:
     "I am an early career professional, recently graduated from UBC with a Bachelor of Arts in Computer Science. I invite you to browse through some of the projects I have had the pleasure to be a part of!",

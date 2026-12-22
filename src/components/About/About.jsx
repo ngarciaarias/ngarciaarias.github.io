@@ -2,24 +2,16 @@ import GitHubIcon from '@mui/icons-material/GitHub'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import { about } from '../../portfolio'
 import './About.css'
-
+import AnimatedLogo from '../Logo/AnimatedLogo'
 const About = () => {
   const { name, role, description, resume, social, picture } = about
 
   return (
     <div className='about center'>
       <div className='about__header'>
-        {picture && (
-          <img
-            src={
-              picture.startsWith('http')
-                ? picture
-                : `${import.meta.env.BASE_URL}images/${picture}`
-            }
-            alt={name}
-            className='about__picture'
-          />
-        )}
+         {/* Hover/tap wobble + landing spot for the intro animation. */}
+        <AnimatedLogo className='about__logo' label={name} />
+
 
         <div className='about__intro'>
           {name && (

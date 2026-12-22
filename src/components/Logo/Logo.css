@@ -1,0 +1,56 @@
+/* Logo.css
+   Uses the theme variables from App.css, so the intro matches light/dark mode.
+   GSAP NOTE: no CSS transform/transition on the logo or its parts; GSAP drives them. */
+
+/* While the intro plays, the real logo is invisible (it keeps its layout space,
+   so the intro can measure exactly where to land). Added/removed by LogoLoader. */
+.logo-intro-active [data-logo-target] {
+  visibility: hidden;
+}
+
+/* Full-screen intro overlay. z-index is above the header (and the 1000 lightbox). */
+.logo-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer; /* click anywhere to skip */
+}
+
+/* Solid background as its own layer, so it can fade out while the logo is still
+   landing (fading the whole overlay would fade the logo too). */
+.logo-loader__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--clr-bg);
+}
+
+.logo-loader__logo {
+  position: relative;
+  height: min(55vh, 420px);
+  width: auto;
+  aspect-ratio: 930 / 1055; /* matches the logo's viewBox */
+}
+
+/* Both logos: let strokes and hover-scaling spill outside the viewBox edge. */
+.logo-loader__logo,
+.about__logo {
+  display: block;
+  overflow: visible;
+}
+
+/* The logo beside the About text (replaces the old .about__picture image).
+   Adjust the width to taste. */
+.about__logo {
+  width: 160px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .about__logo {
+    width: 120px;
+  }
+}

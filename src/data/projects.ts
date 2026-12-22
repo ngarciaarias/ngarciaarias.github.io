@@ -38,6 +38,7 @@ export const categories: Category[] = [
 ];
 
 export const projects: Project[] = [
+    // restoration atlas--------------------------------------------------------------------------
     {
         id: "restoration-atlas",
         title: "Community Salmon Restoration Atlas",
@@ -115,6 +116,7 @@ export const projects: Project[] = [
         ],
        
     },
+    // contaminants atlas--------------------------------------------------------------------------
     {
         id: "contaminants-atlas",
         title: "BC Contaminants Atlas",
@@ -208,7 +210,7 @@ export const projects: Project[] = [
             // { type: "image", src: "/images/boat-dashboard-theme.png", alt: "Default vs branded Superset theme", caption: "Default theme vs. PSF-branded theme" },
         ],
     },
-    // ---------------------------------------------------------------------------
+    // -boat cleaning dashboard--------------------------------------------------------------------------
     {
         id: "boat-cleaning-dashboard",
         title: "Boat Cleaning Products Dashboard",
@@ -291,7 +293,7 @@ export const projects: Project[] = [
         ],
     },
 
-    // ---------------------------------------------------------------------------
+    // complexity analyzer ---------------------------------------------------------------------------
     {
         id: "java-complexity-analyzer",
         title: "Code Complexity Analysis Tool",
@@ -362,7 +364,7 @@ export const projects: Project[] = [
         ],
     },
 
-    // ---------------------------------------------------------------------------
+    // 444 project--------------------------------------------------------------------------
     {
         id: "vancouver-tenant-support",
         title: "Vancouver Tenant Support Platform",
@@ -479,6 +481,114 @@ export const projects: Project[] = [
             }
         ]
     },
+
+     // portfolio site--------------------------------------------------------------------------
+    {
+        id: "portfolio",
+        title: "This website!",
+        tagline:
+            "",
+        category: "web-applications",
+        featured: false,
+        order: 2,
+
+        type: "personal",
+        typeNote: "",
+        organization: "",
+        role: null, // TODO: optional, e.g. "Developer"
+        teamSize: 3,
+        dates: {
+            start: "2026-01",
+            end: "2026-04", 
+            display: "Jan 2026 – Apr 2026",
+        },
+
+        tools: [""],
+
+        about: [ ""  ],
+
+        highlight: null,
+
+        contributions: [
+            {
+                label: "",
+                text: ""  },
+           
+        ],
+
+        process: null,
+
+        links: [
+            { label: "label", url: "", kind: "demo" }, // TODO
+           
+        ],
+
+        media: [
+            //notes: include original sketchbook cover photo to show where my logo came from
+            {
+                type: "image",
+                src: "/images/logo.svg",
+                alt: "",
+                isCover: true
+            },
+            // TODO: screenshot of the results workspace with a highlighted code range;
+            // a short screen recording would work well here.
+            // { type: "video", src: "/videos/complexity-demo.mp4", alt: "...", caption: "..." },
+        ],
+    },
 ];
 
 // -----------------------------------------------------------------------------
+// BLANK PROJECT ENTRY
+// {
+//         id: "",
+//         title: "",
+//         tagline:
+//             "",
+//         category: "",
+//         featured: false,
+//         order: 2,
+
+//         type: "personal",
+//         typeNote: "",
+//         organization: "",
+//         role: null, // TODO: optional, e.g. "Developer"
+//         teamSize: 3,
+//         dates: {
+//             start: "2026-01",
+//             end: "2026-04", 
+//             display: "Jan 2026 – Apr 2026",
+//         },
+
+//         tools: [""],
+
+//         about: [ ""  ],
+
+//         highlight: null,
+
+//         contributions: [
+//             {
+//                 label: "",
+//                 text: ""  },
+           
+//         ],
+
+//         process: null,
+
+//         links: [
+//             { label: "label", url: "", kind: "demo" }, // TODO
+           
+//         ],
+
+//         media: [
+//             {
+//                 type: "image",
+//                 src: "",
+//                 alt: "",
+//                 isCover: true
+//             },
+//             // TODO: screenshot of the results workspace with a highlighted code range;
+//             // a short screen recording would work well here.
+//             // { type: "video", src: "/videos/complexity-demo.mp4", alt: "...", caption: "..." },
+//         ],
+//     },

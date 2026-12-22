@@ -46,8 +46,8 @@
 .about__picture {
   width: 180px;
   height: 180px;
-  border-radius: 70%;   /* round profile */
-  object-fit: cover;
+  /* border-radius: 70%;   round profile */
+  object-fit: fit;
   /* box-shadow: 0 4px 10px rgba(0,0,0,0.15); */
 }
 
