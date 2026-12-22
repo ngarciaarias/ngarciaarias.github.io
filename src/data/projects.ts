@@ -483,59 +483,59 @@ export const projects: Project[] = [
     },
 
      // portfolio site--------------------------------------------------------------------------
-    {
-        id: "portfolio",
-        title: "This website!",
-        tagline:
-            "",
-        category: "web-applications",
-        featured: false,
-        order: 2,
+    // {
+    //     id: "portfolio",
+    //     title: "This website!",
+    //     tagline:
+    //         "",
+    //     category: "web-applications",
+    //     featured: false,
+    //     order: 2,
 
-        type: "personal",
-        typeNote: "",
-        organization: "",
-        role: null, // TODO: optional, e.g. "Developer"
-        teamSize: 3,
-        dates: {
-            start: "2026-01",
-            end: "2026-04", 
-            display: "Jan 2026 – Apr 2026",
-        },
+    //     type: "personal",
+    //     typeNote: "",
+    //     organization: "",
+    //     role: null, // TODO: optional, e.g. "Developer"
+    //     teamSize: 3,
+    //     dates: {
+    //         start: "2026-01",
+    //         end: "2026-04", 
+    //         display: "Jan 2026 – Apr 2026",
+    //     },
 
-        tools: [""],
+    //     tools: [""],
 
-        about: [ ""  ],
+    //     about: [ ""  ],
 
-        highlight: null,
+    //     highlight: null,
 
-        contributions: [
-            {
-                label: "",
-                text: ""  },
+    //     contributions: [
+    //         {
+    //             label: "",
+    //             text: ""  },
            
-        ],
+    //     ],
 
-        process: null,
+    //     process: null,
 
-        links: [
-            { label: "label", url: "", kind: "demo" }, // TODO
+    //     links: [
+    //         { label: "label", url: "", kind: "demo" }, // TODO
            
-        ],
+    //     ],
 
-        media: [
-            //notes: include original sketchbook cover photo to show where my logo came from
-            {
-                type: "image",
-                src: "/images/logo.svg",
-                alt: "",
-                isCover: true
-            },
-            // TODO: screenshot of the results workspace with a highlighted code range;
-            // a short screen recording would work well here.
-            // { type: "video", src: "/videos/complexity-demo.mp4", alt: "...", caption: "..." },
-        ],
-    },
+    //     media: [
+    //         //notes: include original sketchbook cover photo to show where my logo came from
+    //         {
+    //             type: "image",
+    //             src: "/images/logo.svg",
+    //             alt: "",
+    //             isCover: true
+    //         },
+    //         // TODO: screenshot of the results workspace with a highlighted code range;
+    //         // a short screen recording would work well here.
+    //         // { type: "video", src: "/videos/complexity-demo.mp4", alt: "...", caption: "..." },
+    //     ],
+    //},
 ];
 
 // -----------------------------------------------------------------------------
